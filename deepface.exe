@@ -1,0 +1,163 @@
+# MoodBeats 🎵
+
+An AI-powered emotion-driven music recommendation system that analyzes your mood through facial expressions, text sentiment, or manual selection to curate personalized playlists.
+
+## 🌟 Features
+
+- **Multiple Mood Detection Methods**:
+  - 📸 **Image Analysis**: Upload a photo or use webcam - AI analyzes facial expressions
+  - 💬 **Text Sentiment Analysis**: Describe your feelings in words
+  - 😊 **Manual Selection**: Choose from preset mood options
+
+- **Personalized Recommendations**: Get music recommendations tailored to your detected mood and preferences
+- **User Dashboard**: Track your listening history, mood patterns, and statistics
+- **Context-Based Playlists**: Pre-curated playlists for specific activities (driving, studying, relaxing, workout, party)
+- **User Profiles**: Save your preferences including favorite genres and artists
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.8 or higher
+- pip (Python package manager)
+- A modern web browser
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd MoodBeats
+   ```
+
+2. **Set up Python virtual environment**
+   ```bash
+   python -m venv myvenv
+   ```
+
+3. **Activate the virtual environment**
+   
+   On Windows:
+   ```bash
+   myvenv\Scripts\activate
+   ```
+   
+   On macOS/Linux:
+   ```bash
+   source myvenv/bin/activate
+   ```
+
+4. **Install backend dependencies**
+   ```bash
+   cd backend
+   pip install -r requirements.txt
+   ```
+
+### Running the Application
+
+1. **Start the backend server**
+   ```bash
+   cd backend
+   python main.py
+   ```
+   
+   The API server will start at `http://localhost:8000`
+
+2. **Open the frontend**
+   - Open `index.html` in your web browser, or
+   - Navigate to `http://localhost:8000` in your browser (the FastAPI server serves the frontend)
+
+## 📁 Project Structure
+
+```
+MoodBeats/
+├── backend/
+│   ├── main.py                 # FastAPI application entry point
+│   ├── requirements.txt        # Python dependencies
+│   ├── models/
+│   │   └── emotion_model.py     # Emotion detection models
+│   ├── services/
+│   │   └── recommender.py       # Music recommendation service
+│   ├── utils/
+│   │   └── mood_mapper.py      # Mood mapping utilities
+│   ├── data/                   # JSON data storage
+│   │   ├── history.json
+│   │   ├── playlists.json
+│   │   └── users.json
+│   └── static/
+│       └── uploads/            # Uploaded images
+├── index.html                  # Frontend single-page application
+├── draft/                      # Draft/design files
+└── README.md                   # This file
+```
+
+## 🛠️ Technology Stack
+
+### Backend
+- **FastAPI**: Modern Python web framework
+- **DeepFace**: Facial emotion recognition
+- **Transformers**: NLP sentiment analysis
+- **TensorFlow**: Deep learning framework
+- **OpenCV**: Image processing
+- **Pillow**: Image manipulation
+
+### Frontend
+- **Vanilla JavaScript**: No framework dependencies
+- **Chart.js**: Data visualization
+- **Font Awesome**: Icons
+- **Google Fonts**: Typography
+
+## 📡 API Endpoints
+
+- `GET /` - Serve frontend application
+- `GET /health` - Health check endpoint
+- `POST /detect-mood/image` - Detect mood from uploaded image
+- `POST /detect-mood/text` - Detect mood from text description
+- `POST /detect-mood/manual` - Manual mood selection
+- `POST /playlist/context` - Get context-based playlists
+- `GET /history` - Get mood detection history
+- `GET /stats/{user_name}` - Get user statistics
+- `POST /users` - Create or update user profile
+
+## 🎯 Usage
+
+1. **First Time Setup**: When you first use the app, you'll be prompted to create a user profile with your name, age, gender, and favorite music genres.
+
+2. **Detect Your Mood**:
+   - Choose one of three methods (Photo, Text, or Manual)
+   - Follow the prompts to detect your mood
+   - View personalized music recommendations
+
+3. **Browse Playlists**: Explore pre-curated playlists for different moods and contexts.
+
+4. **View Dashboard**: Check your listening statistics, mood patterns, and recent recommendations.
+
+## 🔧 Configuration
+
+The application uses default settings, but you can modify:
+- API port (default: 8000) in `backend/main.py`
+- CORS settings in `backend/main.py`
+- Data storage paths in `backend/main.py`
+
+## 📝 Notes
+
+- The application stores user data locally in JSON files
+- Uploaded images are saved in `backend/static/uploads/`
+- User preferences and history are stored in `backend/data/`
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+This project is part of a college project (2025).
+
+## 👥 Authors
+
+College Project 2k25
+
+---
+
+**Note**: This is an educational project. For production use, consider implementing proper authentication, database storage, and security measures.
+

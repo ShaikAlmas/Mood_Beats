@@ -1,0 +1,897 @@
+[
+  {
+    "timestamp": "2026-02-19T13:44:48.990876",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "manual",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": []
+  },
+  {
+    "timestamp": "2026-02-19T13:45:21.190199",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "manual",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": []
+  },
+  {
+    "user": "hema varun",
+    "mood": "happy",
+    "source": "recommendation",
+    "songs": [
+      "Happy - Pharrell Williams",
+      "Can't Stop the Feeling! - Justin Timberlake"
+    ],
+    "timestamp": "2026-02-19T13:57:18"
+  },
+  {
+    "timestamp": "2026-02-19T13:57:18.143461",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "manual",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Happy - Pharrell Williams",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"
+      },
+      {
+        "title": "Can't Stop the Feeling! - Justin Timberlake",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+      }
+    ]
+  },
+  {
+    "user": "naveen",
+    "mood": "happy",
+    "source": "recommendation",
+    "songs": [
+      "Happy - Pharrell Williams",
+      "Can't Stop the Feeling! - Justin Timberlake"
+    ],
+    "timestamp": "2026-02-22T17:32:14"
+  },
+  {
+    "timestamp": "2026-02-22T17:32:14.023814",
+    "user_name": "naveen",
+    "user_age": 40,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "manual",
+    "favorite_genres": [
+      "Rock"
+    ],
+    "recommendations": [
+      {
+        "title": "Happy - Pharrell Williams",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"
+      },
+      {
+        "title": "Can't Stop the Feeling! - Justin Timberlake",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "happy",
+    "source": "recommendation",
+    "songs": [
+      "Happy - Pharrell Williams",
+      "Can't Stop the Feeling! - Justin Timberlake"
+    ],
+    "timestamp": "2026-02-24T08:33:09"
+  },
+  {
+    "timestamp": "2026-02-24T08:33:09.761167",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "manual",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Happy - Pharrell Williams",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"
+      },
+      {
+        "title": "Can't Stop the Feeling! - Justin Timberlake",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "calm",
+    "source": "recommendation",
+    "songs": [
+      "Weightless - Marconi Union",
+      "Ambient Piano - Relaxing",
+      "Clair de Lune - Debussy"
+    ],
+    "timestamp": "2026-02-24T08:34:13"
+  },
+  {
+    "timestamp": "2026-02-24T08:34:13.287522",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "calm",
+    "emotion_raw": "neutral",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Weightless - Marconi Union",
+        "url": "https://www.youtube.com/watch?v=UfcAVejslrU"
+      },
+      {
+        "title": "Ambient Piano - Relaxing",
+        "url": "https://www.youtube.com/watch?v=example"
+      },
+      {
+        "title": "Clair de Lune - Debussy",
+        "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "calm",
+    "source": "recommendation",
+    "songs": [
+      "Weightless - Marconi Union",
+      "Ambient Piano - Relaxing",
+      "Clair de Lune - Debussy"
+    ],
+    "timestamp": "2026-02-24T08:34:13"
+  },
+  {
+    "timestamp": "2026-02-24T08:34:14.000348",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "calm",
+    "emotion_raw": "neutral",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Weightless - Marconi Union",
+        "url": "https://www.youtube.com/watch?v=UfcAVejslrU"
+      },
+      {
+        "title": "Ambient Piano - Relaxing",
+        "url": "https://www.youtube.com/watch?v=example"
+      },
+      {
+        "title": "Clair de Lune - Debussy",
+        "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "calm",
+    "source": "recommendation",
+    "songs": [
+      "Weightless - Marconi Union",
+      "Ambient Piano - Relaxing",
+      "Clair de Lune - Debussy"
+    ],
+    "timestamp": "2026-02-24T08:34:14"
+  },
+  {
+    "timestamp": "2026-02-24T08:34:14.696644",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "calm",
+    "emotion_raw": "neutral",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Weightless - Marconi Union",
+        "url": "https://www.youtube.com/watch?v=UfcAVejslrU"
+      },
+      {
+        "title": "Ambient Piano - Relaxing",
+        "url": "https://www.youtube.com/watch?v=example"
+      },
+      {
+        "title": "Clair de Lune - Debussy",
+        "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "calm",
+    "source": "recommendation",
+    "songs": [
+      "Weightless - Marconi Union",
+      "Ambient Piano - Relaxing",
+      "Clair de Lune - Debussy"
+    ],
+    "timestamp": "2026-02-24T08:34:15"
+  },
+  {
+    "timestamp": "2026-02-24T08:34:15.428471",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "calm",
+    "emotion_raw": "neutral",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Weightless - Marconi Union",
+        "url": "https://www.youtube.com/watch?v=UfcAVejslrU"
+      },
+      {
+        "title": "Ambient Piano - Relaxing",
+        "url": "https://www.youtube.com/watch?v=example"
+      },
+      {
+        "title": "Clair de Lune - Debussy",
+        "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "calm",
+    "source": "recommendation",
+    "songs": [
+      "Weightless - Marconi Union",
+      "Ambient Piano - Relaxing",
+      "Clair de Lune - Debussy"
+    ],
+    "timestamp": "2026-02-24T08:34:16"
+  },
+  {
+    "timestamp": "2026-02-24T08:34:16.150847",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "calm",
+    "emotion_raw": "neutral",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Weightless - Marconi Union",
+        "url": "https://www.youtube.com/watch?v=UfcAVejslrU"
+      },
+      {
+        "title": "Ambient Piano - Relaxing",
+        "url": "https://www.youtube.com/watch?v=example"
+      },
+      {
+        "title": "Clair de Lune - Debussy",
+        "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "calm",
+    "source": "recommendation",
+    "songs": [
+      "Weightless - Marconi Union",
+      "Ambient Piano - Relaxing",
+      "Clair de Lune - Debussy"
+    ],
+    "timestamp": "2026-02-24T08:34:16"
+  },
+  {
+    "timestamp": "2026-02-24T08:34:16.919899",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "calm",
+    "emotion_raw": "neutral",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Weightless - Marconi Union",
+        "url": "https://www.youtube.com/watch?v=UfcAVejslrU"
+      },
+      {
+        "title": "Ambient Piano - Relaxing",
+        "url": "https://www.youtube.com/watch?v=example"
+      },
+      {
+        "title": "Clair de Lune - Debussy",
+        "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "calm",
+    "source": "recommendation",
+    "songs": [
+      "Weightless - Marconi Union",
+      "Ambient Piano - Relaxing",
+      "Clair de Lune - Debussy"
+    ],
+    "timestamp": "2026-02-24T08:34:17"
+  },
+  {
+    "timestamp": "2026-02-24T08:34:17.628568",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "calm",
+    "emotion_raw": "neutral",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Weightless - Marconi Union",
+        "url": "https://www.youtube.com/watch?v=UfcAVejslrU"
+      },
+      {
+        "title": "Ambient Piano - Relaxing",
+        "url": "https://www.youtube.com/watch?v=example"
+      },
+      {
+        "title": "Clair de Lune - Debussy",
+        "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "calm",
+    "source": "recommendation",
+    "songs": [
+      "Weightless - Marconi Union",
+      "Ambient Piano - Relaxing",
+      "Clair de Lune - Debussy"
+    ],
+    "timestamp": "2026-02-24T08:34:18"
+  },
+  {
+    "timestamp": "2026-02-24T08:34:18.330598",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "calm",
+    "emotion_raw": "neutral",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Weightless - Marconi Union",
+        "url": "https://www.youtube.com/watch?v=UfcAVejslrU"
+      },
+      {
+        "title": "Ambient Piano - Relaxing",
+        "url": "https://www.youtube.com/watch?v=example"
+      },
+      {
+        "title": "Clair de Lune - Debussy",
+        "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "calm",
+    "source": "recommendation",
+    "songs": [
+      "Weightless - Marconi Union",
+      "Ambient Piano - Relaxing",
+      "Clair de Lune - Debussy"
+    ],
+    "timestamp": "2026-02-24T08:34:19"
+  },
+  {
+    "timestamp": "2026-02-24T08:34:19.050263",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "calm",
+    "emotion_raw": "neutral",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Weightless - Marconi Union",
+        "url": "https://www.youtube.com/watch?v=UfcAVejslrU"
+      },
+      {
+        "title": "Ambient Piano - Relaxing",
+        "url": "https://www.youtube.com/watch?v=example"
+      },
+      {
+        "title": "Clair de Lune - Debussy",
+        "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "calm",
+    "source": "recommendation",
+    "songs": [
+      "Weightless - Marconi Union",
+      "Ambient Piano - Relaxing",
+      "Clair de Lune - Debussy"
+    ],
+    "timestamp": "2026-02-24T08:34:19"
+  },
+  {
+    "timestamp": "2026-02-24T08:34:19.775582",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "calm",
+    "emotion_raw": "neutral",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Weightless - Marconi Union",
+        "url": "https://www.youtube.com/watch?v=UfcAVejslrU"
+      },
+      {
+        "title": "Ambient Piano - Relaxing",
+        "url": "https://www.youtube.com/watch?v=example"
+      },
+      {
+        "title": "Clair de Lune - Debussy",
+        "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "calm",
+    "source": "recommendation",
+    "songs": [
+      "Weightless - Marconi Union",
+      "Ambient Piano - Relaxing",
+      "Clair de Lune - Debussy"
+    ],
+    "timestamp": "2026-02-24T08:34:20"
+  },
+  {
+    "timestamp": "2026-02-24T08:34:20.487709",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "calm",
+    "emotion_raw": "neutral",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Weightless - Marconi Union",
+        "url": "https://www.youtube.com/watch?v=UfcAVejslrU"
+      },
+      {
+        "title": "Ambient Piano - Relaxing",
+        "url": "https://www.youtube.com/watch?v=example"
+      },
+      {
+        "title": "Clair de Lune - Debussy",
+        "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "calm",
+    "source": "recommendation",
+    "songs": [
+      "Weightless - Marconi Union",
+      "Ambient Piano - Relaxing",
+      "Clair de Lune - Debussy"
+    ],
+    "timestamp": "2026-02-24T08:34:21"
+  },
+  {
+    "timestamp": "2026-02-24T08:34:21.166199",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "calm",
+    "emotion_raw": "neutral",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Chill"
+    ],
+    "recommendations": [
+      {
+        "title": "Weightless - Marconi Union",
+        "url": "https://www.youtube.com/watch?v=UfcAVejslrU"
+      },
+      {
+        "title": "Ambient Piano - Relaxing",
+        "url": "https://www.youtube.com/watch?v=example"
+      },
+      {
+        "title": "Clair de Lune - Debussy",
+        "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "happy",
+    "source": "recommendation",
+    "songs": [
+      "Happy - Pharrell Williams",
+      "Can't Stop the Feeling! - Justin Timberlake"
+    ],
+    "timestamp": "2026-02-24T10:56:18"
+  },
+  {
+    "timestamp": "2026-02-24T10:56:18.773587",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "manual",
+    "favorite_genres": [
+      "Pop"
+    ],
+    "recommendations": [
+      {
+        "title": "Happy - Pharrell Williams",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"
+      },
+      {
+        "title": "Can't Stop the Feeling! - Justin Timberlake",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "happy",
+    "source": "recommendation",
+    "songs": [
+      "Happy - Pharrell Williams",
+      "Can't Stop the Feeling! - Justin Timberlake"
+    ],
+    "timestamp": "2026-02-24T10:56:49"
+  },
+  {
+    "timestamp": "2026-02-24T10:56:49.756064",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Pop"
+    ],
+    "recommendations": [
+      {
+        "title": "Happy - Pharrell Williams",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"
+      },
+      {
+        "title": "Can't Stop the Feeling! - Justin Timberlake",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "happy",
+    "source": "recommendation",
+    "songs": [
+      "Happy - Pharrell Williams",
+      "Can't Stop the Feeling! - Justin Timberlake"
+    ],
+    "timestamp": "2026-02-24T10:56:53"
+  },
+  {
+    "timestamp": "2026-02-24T10:56:53.198110",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Pop"
+    ],
+    "recommendations": [
+      {
+        "title": "Happy - Pharrell Williams",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"
+      },
+      {
+        "title": "Can't Stop the Feeling! - Justin Timberlake",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "happy",
+    "source": "recommendation",
+    "songs": [
+      "Happy - Pharrell Williams",
+      "Can't Stop the Feeling! - Justin Timberlake"
+    ],
+    "timestamp": "2026-02-24T10:56:56"
+  },
+  {
+    "timestamp": "2026-02-24T10:56:56.572015",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Pop"
+    ],
+    "recommendations": [
+      {
+        "title": "Happy - Pharrell Williams",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"
+      },
+      {
+        "title": "Can't Stop the Feeling! - Justin Timberlake",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "happy",
+    "source": "recommendation",
+    "songs": [
+      "Happy - Pharrell Williams",
+      "Can't Stop the Feeling! - Justin Timberlake"
+    ],
+    "timestamp": "2026-02-24T10:56:59"
+  },
+  {
+    "timestamp": "2026-02-24T10:56:59.455326",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Pop"
+    ],
+    "recommendations": [
+      {
+        "title": "Happy - Pharrell Williams",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"
+      },
+      {
+        "title": "Can't Stop the Feeling! - Justin Timberlake",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "happy",
+    "source": "recommendation",
+    "songs": [
+      "Happy - Pharrell Williams",
+      "Can't Stop the Feeling! - Justin Timberlake"
+    ],
+    "timestamp": "2026-02-24T10:57:02"
+  },
+  {
+    "timestamp": "2026-02-24T10:57:02.680073",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Pop"
+    ],
+    "recommendations": [
+      {
+        "title": "Happy - Pharrell Williams",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"
+      },
+      {
+        "title": "Can't Stop the Feeling! - Justin Timberlake",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "happy",
+    "source": "recommendation",
+    "songs": [
+      "Happy - Pharrell Williams",
+      "Can't Stop the Feeling! - Justin Timberlake"
+    ],
+    "timestamp": "2026-02-24T10:57:06"
+  },
+  {
+    "timestamp": "2026-02-24T10:57:06.028673",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Pop"
+    ],
+    "recommendations": [
+      {
+        "title": "Happy - Pharrell Williams",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"
+      },
+      {
+        "title": "Can't Stop the Feeling! - Justin Timberlake",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "happy",
+    "source": "recommendation",
+    "songs": [
+      "Happy - Pharrell Williams",
+      "Can't Stop the Feeling! - Justin Timberlake"
+    ],
+    "timestamp": "2026-02-24T10:57:09"
+  },
+  {
+    "timestamp": "2026-02-24T10:57:09.563094",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Pop"
+    ],
+    "recommendations": [
+      {
+        "title": "Happy - Pharrell Williams",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"
+      },
+      {
+        "title": "Can't Stop the Feeling! - Justin Timberlake",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "happy",
+    "source": "recommendation",
+    "songs": [
+      "Happy - Pharrell Williams",
+      "Can't Stop the Feeling! - Justin Timberlake"
+    ],
+    "timestamp": "2026-02-24T10:57:12"
+  },
+  {
+    "timestamp": "2026-02-24T10:57:12.783176",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Pop"
+    ],
+    "recommendations": [
+      {
+        "title": "Happy - Pharrell Williams",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"
+      },
+      {
+        "title": "Can't Stop the Feeling! - Justin Timberlake",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "calm",
+    "source": "recommendation",
+    "songs": [
+      "Weightless - Marconi Union",
+      "Ambient Piano - Relaxing",
+      "Clair de Lune - Debussy"
+    ],
+    "timestamp": "2026-02-24T11:06:20"
+  },
+  {
+    "timestamp": "2026-02-24T11:06:20.722088",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "calm",
+    "emotion_raw": "neutral",
+    "detection_method": "image",
+    "favorite_genres": [
+      "Pop"
+    ],
+    "recommendations": [
+      {
+        "title": "Weightless - Marconi Union",
+        "url": "https://www.youtube.com/watch?v=UfcAVejslrU"
+      },
+      {
+        "title": "Ambient Piano - Relaxing",
+        "url": "https://www.youtube.com/watch?v=example"
+      },
+      {
+        "title": "Clair de Lune - Debussy",
+        "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"
+      }
+    ]
+  },
+  {
+    "user": "hema varun",
+    "mood": "happy",
+    "source": "recommendation",
+    "songs": [
+      "Happy - Pharrell Williams",
+      "Can't Stop the Feeling! - Justin Timberlake"
+    ],
+    "timestamp": "2026-02-24T11:07:01"
+  },
+  {
+    "timestamp": "2026-02-24T11:07:01.400260",
+    "user_name": "hema varun",
+    "user_age": 22,
+    "mood": "happy",
+    "emotion_raw": "happy",
+    "detection_method": "manual",
+    "favorite_genres": [
+      "Pop"
+    ],
+    "recommendations": [
+      {
+        "title": "Happy - Pharrell Williams",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"
+      },
+      {
+        "title": "Can't Stop the Feeling! - Justin Timberlake",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+      }
+    ]
+  }
+]

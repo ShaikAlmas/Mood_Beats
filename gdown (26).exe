@@ -1,0 +1,313 @@
+"""
+Maps detected emotions and sentiments to standardized mood categories
+"""
+
+from typing import Dict, List
+
+# Emotion to Mood mapping (from facial recognition)
+EMOTION_MOOD_MAP = {
+    # DeepFace emotions -> MoodBeats moods
+    'happy': 'happy',
+    'sad': 'sad',
+    'angry': 'angry',
+    'surprise': 'energetic',
+    'fear': 'calm',  # User might need calming music
+    'disgust': 'neutral',
+    'neutral': 'calm',
+}
+
+# Sentiment to Mood mapping (from text analysis)
+SENTIMENT_MOOD_MAP = {
+    'positive': {
+        'high': 'happy',      # High positive score
+        'medium': 'calm',     # Medium positive score
+        'low': 'calm'         # Low positive score
+    },
+    'negative': {
+        'high': 'sad',        # High negative score
+        'medium': 'nostalgic', # Medium negative score
+        'low': 'calm'         # Low negative score
+    }
+}
+
+# Mood characteristics for better recommendations
+MOOD_CHARACTERISTICS = {
+    'happy': {
+        'energy_level': 'high',
+        'tempo': 'fast',
+        'valence': 'positive',
+        'keywords': ['upbeat', 'cheerful', 'joyful', 'energetic'],
+        'tamil_keywords': ['kuthu', 'gaana', 'celebration', 'marriage']
+    },
+    'sad': {
+        'energy_level': 'low',
+        'tempo': 'slow',
+        'valence': 'negative',
+        'keywords': ['melancholic', 'emotional', 'slow', 'soulful'],
+        'tamil_keywords': ['melody', 'pain', 'love failure', 'emotional']
+    },
+    'energetic': {
+        'energy_level': 'very_high',
+        'tempo': 'very_fast',
+        'valence': 'positive',
+        'keywords': ['powerful', 'intense', 'dynamic', 'pumped'],
+        'tamil_keywords': ['mass', 'intro', 'fight', 'power']
+    },
+    'calm': {
+        'energy_level': 'low',
+        'tempo': 'slow',
+        'valence': 'neutral',
+        'keywords': ['peaceful', 'soothing', 'relaxing', 'ambient'],
+        'tamil_keywords': ['devotional', 'soft', 'lullaby', 'meditation']
+    },
+    'romantic': {
+        'energy_level': 'medium',
+        'tempo': 'medium',
+        'valence': 'positive',
+        'keywords': ['love', 'romantic', 'passionate', 'intimate'],
+        'tamil_keywords': ['love', 'romantic', 'duet', 'kadhal']
+    },
+    'angry': {
+        'energy_level': 'high',
+        'tempo': 'fast',
+        'valence': 'negative',
+        'keywords': ['aggressive', 'intense', 'powerful', 'raw'],
+        'tamil_keywords': ['rock', 'metal', 'aggressive', 'revenge']
+    },
+    'nostalgic': {
+        'energy_level': 'low',
+        'tempo': 'medium',
+        'valence': 'bittersweet',
+        'keywords': ['nostalgic', 'memories', 'vintage', 'classic'],
+        'tamil_keywords': ['old songs', '90s', 'memories', 'classic']
+    },
+    'motivated': {
+        'energy_level': 'high',
+        'tempo': 'fast',
+        'valence': 'positive',
+        'keywords': ['inspiring', 'motivational', 'powerful', 'uplifting'],
+        'tamil_keywords': ['motivation', 'success', 'determination', 'victory']
+    }
+}
+
+# Age-based mood adjustments
+AGE_PREFERENCES = {
+    'young': {  # 13-25
+        'preferred_moods': ['energetic', 'happy', 'romantic'],
+        'tempo_preference': 'fast',
+        'genre_weight': {'pop': 1.5, 'rock': 1.3, 'hip_hop': 1.4}
+    },
+    'adult': {  # 26-40
+        'preferred_moods': ['romantic', 'calm', 'motivated'],
+        'tempo_preference': 'medium',
+        'genre_weight': {'melody': 1.5, 'romantic': 1.4, 'pop': 1.2}
+    },
+    'mature': {  # 41+
+        'preferred_moods': ['calm', 'nostalgic', 'romantic'],
+        'tempo_preference': 'slow',
+        'genre_weight': {'classical': 1.5, 'devotional': 1.4, 'old_songs': 1.5}
+    }
+}
+
+def map_emotion_to_mood(emotion: str) -> str:
+    """
+    Map detected emotion to mood category
+    
+    Args:
+        emotion: Detected emotion from facial recognition
+        
+    Returns:
+        Mood category
+    """
+    emotion_lower = emotion.lower()
+    return EMOTION_MOOD_MAP.get(emotion_lower, 'calm')  # Default to calm
+
+def map_sentiment_to_mood(sentiment: str, score: float) -> str:
+    """
+    Map sentiment analysis result to mood category
+    
+    Args:
+        sentiment: 'positive' or 'negative'
+        score: Confidence score (0-1)
+        
+    Returns:
+        Mood category
+    """
+    sentiment_lower = sentiment.lower()
+    
+    # Determine intensity
+    if score >= 0.7:
+        intensity = 'high'
+    elif score >= 0.4:
+        intensity = 'medium'
+    else:
+        intensity = 'low'
+    
+    # Get mood from mapping
+    if sentiment_lower in SENTIMENT_MOOD_MAP:
+        return SENTIMENT_MOOD_MAP[sentiment_lower][intensity]
+    
+    return 'calm'  # Default
+
+def get_age_category(age: int) -> str:
+    """
+    Categorize user age
+    
+    Args:
+        age: User's age
+        
+    Returns:
+        Age category: 'young', 'adult', or 'mature'
+    """
+    if age <= 25:
+        return 'young'
+    elif age <= 40:
+        return 'adult'
+    else:
+        return 'mature'
+
+def get_mood_preferences(mood: str, age: int) -> Dict:
+    """
+    Get comprehensive mood preferences considering age
+    
+    Args:
+        mood: Mood category
+        age: User's age
+        
+    Returns:
+        Dictionary with mood characteristics and preferences
+    """
+    age_category = get_age_category(age)
+    mood_chars = MOOD_CHARACTERISTICS.get(mood, MOOD_CHARACTERISTICS['calm'])
+    age_prefs = AGE_PREFERENCES.get(age_category, AGE_PREFERENCES['adult'])
+    
+    return {
+        'mood': mood,
+        'characteristics': mood_chars,
+        'age_category': age_category,
+        'age_preferences': age_prefs,
+        'energy_level': mood_chars['energy_level'],
+        'tempo': mood_chars['tempo']
+    }
+
+def suggest_alternative_moods(primary_mood: str, age: int) -> List[str]:
+    """
+    Suggest alternative moods based on primary mood and age
+    
+    Args:
+        primary_mood: Primary detected mood
+        age: User's age
+        
+    Returns:
+        List of alternative mood suggestions
+    """
+    age_category = get_age_category(age)
+    preferred_moods = AGE_PREFERENCES[age_category]['preferred_moods']
+    
+    # Related moods based on characteristics
+    mood_relationships = {
+        'happy': ['energetic', 'romantic', 'motivated'],
+        'sad': ['nostalgic', 'calm', 'romantic'],
+        'energetic': ['happy', 'motivated', 'angry'],
+        'calm': ['romantic', 'nostalgic', 'sad'],
+        'romantic': ['happy', 'calm', 'nostalgic'],
+        'angry': ['energetic', 'motivated', 'sad'],
+        'nostalgic': ['sad', 'calm', 'romantic'],
+        'motivated': ['energetic', 'happy', 'romantic']
+    }
+    
+    alternatives = mood_relationships.get(primary_mood, ['calm', 'happy'])
+    
+    # Prioritize age-appropriate alternatives
+    sorted_alternatives = []
+    for mood in alternatives:
+        if mood in preferred_moods:
+            sorted_alternatives.insert(0, mood)
+        else:
+            sorted_alternatives.append(mood)
+    
+    return sorted_alternatives[:3]
+
+def calculate_mood_score(song_mood: str, target_mood: str, age: int) -> float:
+    """
+    Calculate how well a song's mood matches the target mood
+    
+    Args:
+        song_mood: Mood tag of the song
+        target_mood: Target mood to match
+        age: User's age
+        
+    Returns:
+        Score between 0 and 1
+    """
+    # Direct match
+    if song_mood == target_mood:
+        return 1.0
+    
+    # Check if song mood is in alternative suggestions
+    alternatives = suggest_alternative_moods(target_mood, age)
+    if song_mood in alternatives:
+        # Score based on position in alternatives list
+        position = alternatives.index(song_mood)
+        return 0.8 - (position * 0.2)  # 0.8, 0.6, 0.4
+    
+    # Check energy level compatibility
+    target_chars = MOOD_CHARACTERISTICS.get(target_mood, {})
+    song_chars = MOOD_CHARACTERISTICS.get(song_mood, {})
+    
+    target_energy = target_chars.get('energy_level', 'medium')
+    song_energy = song_chars.get('energy_level', 'medium')
+    
+    if target_energy == song_energy:
+        return 0.5
+    
+    # Default low match
+    return 0.3
+
+def get_tamil_song_keywords(mood: str) -> List[str]:
+    """
+    Get Tamil-specific keywords for mood-based searching
+    
+    Args:
+        mood: Mood category
+        
+    Returns:
+        List of Tamil song keywords
+    """
+    mood_chars = MOOD_CHARACTERISTICS.get(mood, {})
+    return mood_chars.get('tamil_keywords', [])
+
+# Test function
+if __name__ == "__main__":
+    # Test emotion to mood mapping
+    print("Testing Emotion to Mood Mapping:")
+    test_emotions = ['happy', 'sad', 'angry', 'surprise', 'neutral']
+    for emotion in test_emotions:
+        mood = map_emotion_to_mood(emotion)
+        print(f"  {emotion} -> {mood}")
+    
+    print("\nTesting Sentiment to Mood Mapping:")
+    test_sentiments = [
+        ('positive', 0.9),
+        ('positive', 0.5),
+        ('negative', 0.8),
+        ('negative', 0.3)
+    ]
+    for sentiment, score in test_sentiments:
+        mood = map_sentiment_to_mood(sentiment, score)
+        print(f"  {sentiment} ({score}) -> {mood}")
+    
+    print("\nTesting Age-based Preferences:")
+    test_ages = [18, 30, 50]
+    for age in test_ages:
+        category = get_age_category(age)
+        prefs = get_mood_preferences('happy', age)
+        print(f"  Age {age} ({category}):")
+        print(f"    Preferred moods: {AGE_PREFERENCES[category]['preferred_moods']}")
+    
+    print("\nTesting Alternative Mood Suggestions:")
+    primary_mood = 'happy'
+    age = 25
+    alternatives = suggest_alternative_moods(primary_mood, age)
+    print(f"  Primary mood: {primary_mood}, Age: {age}")
+    print(f"  Alternatives: {alternatives}")

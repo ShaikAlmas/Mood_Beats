@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodBeats - Detect Your Mood</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: #4A90E2;
+            font-size: 2rem;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .page-title p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Selection Cards */
+        .selection-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.5s ease;
+        }
+
+        .selection-cards.collapsed {
+            grid-template-columns: 1fr;
+        }
+
+        .selection-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .selection-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #4A90E2 0%, #7B61FF 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .selection-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .selection-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(74, 144, 226, 0.3);
+        }
+
+        .selection-card.hidden {
+            display: none;
+        }
+
+        .selection-card.expanded {
+            animation: expandCard 0.5s ease;
+        }
+
+        @keyframes expandCard {
+            from {
+                opacity: 0.5;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .card-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #4A90E2 0%, #7B61FF 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .selection-card:hover .card-icon {
+            transform: scale(1.1) rotate(360deg);
+        }
+
+        .card-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .selection-card h3 {
+            font-size: 1.6rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .selection-card p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Detection Content */
+        .detection-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .detection-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #4A90E2 0%, #7B61FF 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.5);
+        }
+
+        /* Photo/Webcam Content */
+        .upload-options {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .upload-btn, .webcam-btn {
+            flex: 1;
+            max-width: 300px;
+            background: linear-gradient(135deg, #4A90E2 0%, #7B61FF 100%);
+            color: white;
+            border: none;
+            padding: 2rem;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        .upload-btn:hover, .webcam-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.5);
+        }
+
+        .upload-btn i, .webcam-btn i {
+            font-size: 3rem;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .preview-container {
+            display: none;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .preview-container.active {
+            display: block;
+        }
+
+        .preview-container img {
+            max-width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 1rem;
+        }
+
+        .analyze-btn {
+            background: linear-gradient(135deg, #4A90E2 0%, #7B61FF 100%);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.5);
+        }
+
+        /* Text Input Content */
+        .text-input-area {
+            width: 100%;
+            min-height: 200px;
+            padding: 1.5rem;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .text-input-area:focus {
+            outline: none;
+            border-color: #4A90E2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        .detect-btn {
+            background: linear-gradient(135deg, #4A90E2 0%, #7B61FF 100%);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        .detect-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.5);
+        }
+
+        /* Manual Mood Content */
+        .mood-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .mood-selector label {
+            font-size: 1.2rem;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .mood-dropdown {
+            padding: 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .mood-dropdown:focus {
+            outline: none;
+            border-color: #4A90E2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .equalizer {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 0.5rem;
+            height: 80px;
+            margin-bottom: 1.5rem;
+        }
+
+        .bar {
+            width: 8px;
+            background: linear-gradient(180deg, #4A90E2 0%, #7B61FF 100%);
+            border-radius: 4px;
+            animation: equalize 1s ease-in-out infinite;
+        }
+
+        .bar:nth-child(1) { animation-delay: 0s; }
+        .bar:nth-child(2) { animation-delay: 0.1s; }
+        .bar:nth-child(3) { animation-delay: 0.2s; }
+        .bar:nth-child(4) { animation-delay: 0.3s; }
+        .bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes equalize {
+            0%, 100% { height: 20px; }
+            50% { height: 80px; }
+        }
+
+        .loading p {
+            font-size: 1.2rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Result Card */
+        .result-card {
+            display: none;
+            background: linear-gradient(135deg, rgba(74, 144, 226, 0.1) 0%, rgba(123, 97, 255, 0.1) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin: 2rem 0;
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        .result-card.active {
+            display: block;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(74, 144, 226, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(74, 144, 226, 0.6);
+            }
+        }
+
+        .mood-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #4A90E2 0%, #7B61FF 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.4);
+            animation: moodIconPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes moodIconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .mood-icon i {
+            font-size: 4rem;
+            color: white;
+        }
+
+        .result-card h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-card p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* Playlist Section */
+        .playlist-section {
+            display: none;
+            margin-top: 3rem;
+        }
+
+        .playlist-section.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .playlist-title {
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .playlist-title h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .playlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .song-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.5s ease;
+            animation-fill-mode: both;
+        }
+
+        .song-card:nth-child(1) { animation-delay: 0.1s; }
+        .song-card:nth-child(2) { animation-delay: 0.2s; }
+        .song-card:nth-child(3) { animation-delay: 0.3s; }
+        .song-card:nth-child(4) { animation-delay: 0.4s; }
+        .song-card:nth-child(5) { animation-delay: 0.5s; }
+        .song-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .song-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(74, 144, 226, 0.3);
+        }
+
+        .song-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #4A90E2 0%, #7B61FF 100%);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .song-thumbnail i {
+            font-size: 4rem;
+            color: white;
+            opacity: 0.8;
+        }
+
+        .song-card h3 {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .song-card .artist {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #4A90E2 0%, #7B61FF 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+            animation: pulseBeat 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .play-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.5);
+            animation: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .page-title h1 {
+                font-size: 2rem;
+            }
+
+            .selection-cards {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .upload-options {
+                flex-direction: column;
+            }
+
+            .upload-btn, .webcam-btn {
+                max-width: 100%;
+            }
+
+            .playlist-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detection-content {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo">
+            <i class="fas fa-headphones"></i>
+            <span>MoodBeats</span>
+        </a>
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            <span>Back to Home</span>
+        </a>
+    </header>
+
+    <div class="container">
+        <div class="page-title">
+            <h1>Detect Your Mood</h1>
+            <p>Choose how you'd like to discover your current mood</p>
+        </div>
+
+        <!-- Selection Cards -->
+        <div class="selection-cards" id="selectionCards">
+            <div class="selection-card" data-option="photo">
+                <div class="card-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3>Photo/Webcam</h3>
+                <p>Upload a photo or use your webcam for facial emotion recognition</p>
+            </div>
+
+            <div class="selection-card" data-option="text">
+                <div class="card-icon">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <h3>Text Input</h3>
+                <p>Tell us how you're feeling and we'll analyze your sentiment</p>
+            </div>
+
+            <div class="selection-card" data-option="manual">
+                <div class="card-icon">
+                    <i class="fas fa-smile"></i>
+                </div>
+                <h3>Manual Mood</h3>
+                <p>Simply select your current mood from the list</p>
+            </div>
+        </div>
+
+        <!-- Photo/Webcam Detection Content -->
+        <div class="detection-content" id="photoContent">
+            <button class="reset-btn" onclick="resetSelection()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Options
+            </button>
+
+            <div class="upload-options">
+                <label for="fileInput" class="upload-btn">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Upload Photo</span>
+                </label>
+                <input type="file" id="fileInput" accept="image/*">
+
+                <button class="webcam-btn" onclick="activateWebcam()">
+                    <i class="fas fa-video"></i>
+                    <span>Use Webcam</span>
+                </button>
+            </div>
+
+            <div class="preview-container" id="previewContainer">
+                <img id="preview" src="" alt="Preview">
+                <br>
+                <button class="analyze-btn" onclick="analyzePhoto()">
+                    <i class="fas fa-brain"></i>
+                    <span>Analyze Mood</span>
+                </button>
+            </div>
+
+            <div class="loading" id="loadingPhoto">
+                <div class="equalizer">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+                <p>Analyzing your facial expressions...</p>
+            </div>
+
+            <div class="result-card" id="resultPhoto">
+                <div class="mood-icon" id="moodIconPhoto">
+                    <i class="fas fa-smile"></i>
+                </div>
+                <h2>Detected Mood: <span id="detectedMoodPhoto">Happy</span></h2>
+                <p>Based on your facial expression analysis</p>
+            </div>
+        </div>
+
+        <!-- Text Input Detection Content -->
+        <div class="detection-content" id="textContent">
+            <button class="reset-btn" onclick="resetSelection()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Options
+            </button>
+
+            <textarea class="text-input-area" id="textInput" placeholder="Tell us how you're feeling today... Express your thoughts, emotions, or describe your current state of mind."></textarea>
+
+            <button class="detect-btn" onclick="analyzeText()">
+                <i class="fas fa-search"></i>
+                <span>Detect Mood</span>
+            </button>
+
+            <div class="loading" id="loadingText">
+                <div class="equalizer">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+                <p>Analyzing your text sentiment...</p>
+            </div>
+
+            <div class="result-card" id="resultText">
+                <div class="mood-icon" id="moodIconText">
+                    <i class="fas fa-smile"></i>
+                </div>
+                <h2>Detected Mood: <span id="detectedMoodText">Happy</span></h2>
+                <p>Based on your text sentiment analysis</p>
+            </div>
+        </div>
+
+        <!-- Manual Mood Selection Content -->
+        <div class="detection-content" id="manualContent">
+            <button class="reset-btn" onclick="resetSelection()">
+                <i class="fas fa-arrow-left"></i>
+                Back to Options
+            </button>
+
+            <div class="mood-selector">
+                <label for="moodDropdown">
+                    <i class="fas fa-heart"></i> Select Your Current Mood
+                </label>
+                <select class="mood-dropdown" id="moodDropdown" onchange="selectManualMood()">
+                    <option value="">-- Choose a mood --</option>
+                    <option value="happy">😊 Happy</option>
+                    <option value="sad">😢 Sad</option>
+                    <option value="angry">😠 Angry</option>
+                    <option value="relaxed">😌 Relaxed</option>
+                    <option value="neutral">😐 Neutral</option>
+                    <option value="excited">🤩 Excited</option>
+                </select>
+            </div>
+
+            <div class="result-card" id="resultManual">
+                <div class="mood-icon" id="moodIconManual">
+                    <i class="fas fa-smile"></i>
+                </div>
+                <h2>Your Mood: <span id="detectedMoodManual">Happy</span></h2>
+                <p>Based on your selection</p>
+            </div>
+        </div>
+
+        <!-- Playlist Section -->
+        <div class="playlist-section" id="playlistSection">
+            <div class="playlist-title">
+                <h2>🎵 Recommended Playlist</h2>
+                <p>Songs that match your mood</p>
+            </div>
+
+            <div class="playlist-grid" id="playlistGrid">
+                <!-- Songs will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mood icons mapping
+        const moodIcons = {
+            happy: 'fa-smile-beam',
+            sad: 'fa-sad-tear',
+            angry: 'fa-angry',
+            relaxed: 'fa-meh',
+            neutral: 'fa-meh',
+            excited: 'fa-grin-stars'
+        };
+
+        // Sample playlists for each mood
+        const playlists = {
+            happy: [
+                { title: 'Happy', artist: 'Pharrell Williams', icon: 'fa-sun' },
+                { title: 'Good Vibrations', artist: 'The Beach Boys', icon: 'fa-water' },
+                { title: 'Walking on Sunshine', artist: 'Katrina and the Waves', icon: 'fa-cloud-sun' },
+                { title: 'Don\'t Stop Me Now', artist: 'Queen', icon: 'fa-rocket' },
+                { title: 'I Got You', artist: 'James Brown', icon: 'fa-heart' },
+                { title: 'Best Day of My Life', artist: 'American Authors', icon: 'fa-star' }
+            ],
+            sad: [
+                { title: 'Someone Like You', artist: 'Adele', icon: 'fa-heart-broken' },
+                { title: 'Fix You', artist: 'Coldplay', icon: 'fa-band-aid' },
+                { title: 'The Scientist', artist: 'Coldplay', icon: 'fa-microscope' },
+                { title: 'Skinny Love', artist: 'Bon Iver', icon: 'fa-leaf' },
+                { title: 'Hurt', artist: 'Johnny Cash', icon: 'fa-guitar' },
+                { title: 'Mad World', artist: 'Gary Jules', icon: 'fa-globe' }
+            ],
+            angry: [
+                { title: 'Break Stuff', artist: 'Limp Bizkit', icon: 'fa-fire' },
+                { title: 'Killing in the Name', artist: 'Rage Against the Machine', icon: 'fa-fist-raised' },
+                { title: 'Bodies', artist: 'Drowning Pool', icon: 'fa-bolt' },
+                { title: 'Down with the Sickness', artist: 'Disturbed', icon: 'fa-skull' },
+                { title: 'Numb', artist: 'Linkin Park', icon: 'fa-chain' },
+                { title: 'Last Resort', artist: 'Papa Roach', icon: 'fa-volcano' }
+            ],
+            relaxed: [
+                { title: 'Weightless', artist: 'Marconi Union', icon: 'fa-feather' },
+                { title: 'Clair de Lune', artist: 'Debussy', icon: 'fa-moon' },
+                { title: 'Sunset Lover', artist: 'Petit Biscuit', icon: 'fa-sunset' },
+                { title: 'Breathe', artist: 'Telepopmusik', icon: 'fa-wind' },
+                { title: 'Pure Shores', artist: 'All Saints', icon: 'fa-umbrella-beach' },
+                { title: 'Teardrop', artist: 'Massive Attack', icon: 'fa-droplet' }
+            ],
+            neutral: [
+                { title: 'Comfortably Numb', artist: 'Pink Floyd', icon: 'fa-cloud' },
+                { title: 'Dreams', artist: 'Fleetwood Mac', icon: 'fa-dove' },
+                { title: 'Africa', artist: 'Toto', icon: 'fa-globe-africa' },
+                { title: 'Take on Me', artist: 'a-ha', icon: 'fa-hand-peace' },
+                { title: 'Sweet Dreams', artist: 'Eurythmics', icon: 'fa-bed' },
+                { title: 'Everybody Wants to Rule', artist: 'Tears for Fears', icon: 'fa-crown' }
+            ],
+            excited: [
+                { title: 'Uptown Funk', artist: 'Mark Ronson ft. Bruno Mars', icon: 'fa-fire-flame-curved' },
+                { title: 'Can\'t Stop the Feeling', artist: 'Justin Timberlake', icon: 'fa-music' },
+                { title: 'Shut Up and Dance', artist: 'Walk the Moon', icon: 'fa-person-running' },
+                { title: 'Levitating', artist: 'Dua Lipa', icon: 'fa-star' },
+                { title: 'Blinding Lights', artist: 'The Weeknd', icon: 'fa-lightbulb' },
+                { title: 'Thunder', artist: 'Imagine Dragons', icon: 'fa-bolt-lightning' }
+            ]
+        };
+
+        // Selection card click handlers
+        document.querySelectorAll('.selection-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const option = this.getAttribute('data-option');
+                showDetectionContent(option);
+            });
+        });
+
+        function showDetectionContent(option) {
+            const selectionCards = document.getElementById('selectionCards');
+            const cards = document.querySelectorAll('.selection-card');
+            
+            // Hide non-selected cards
+            cards.forEach(card => {
+                if (card.getAttribute('data-option') !== option) {
+                    card.classList.add('hidden');
+                } else {
+                    card.classList.add('expanded');
+                }
+            });
+
+            selectionCards.classList.add('collapsed');
+
+            // Show appropriate content
+            setTimeout(() => {
+                cards.forEach(card => card.style.display = 'none');
+                
+                if (option === 'photo') {
+                    document.getElementById('photoContent').classList.add('active');
+                } else if (option === 'text') {
+                    document.getElementById('textContent').classList.add('active');
+                } else if (option === 'manual') {
+                    document.getElementById('manualContent').classList.add('active');
+                }
+            }, 300);
+        }
+
+        function resetSelection() {
+            // Hide all content
+            document.querySelectorAll('.detection-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Reset selection cards
+            const selectionCards = document.getElementById('selectionCards');
+            selectionCards.classList.remove('collapsed');
+            
+            document.querySelectorAll('.selection-card').forEach(card => {
+                card.style.display = '';
+                card.classList.remove('hidden', 'expanded');
+            });
+
+            // Hide results and playlists
+            document.querySelectorAll('.result-card').forEach(result => {
+                result.classList.remove('active');
+            });
+            document.getElementById('playlistSection').classList.remove('active');
+
+            // Reset inputs
+            document.getElementById('fileInput').value = '';
+            document.getElementById('textInput').value = '';
+            document.getElementById('moodDropdown').value = '';
+            document.getElementById('previewContainer').classList.remove('active');
+        }
+
+        // Photo Upload Handler
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('preview').src = e.target.result;
+                    document.getElementById('previewContainer').classList.add('active');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function activateWebcam() {
+            alert('Webcam feature would connect to your camera here. For demo purposes, please use the upload option.');
+        }
+
+        function analyzePhoto() {
+            // Show loading
+            document.getElementById('loadingPhoto').classList.add('active');
+            document.getElementById('previewContainer').classList.remove('active');
+
+            // Simulate AI processing
+            setTimeout(() => {
+                const moods = ['happy', 'sad', 'angry', 'relaxed', 'neutral', 'excited'];
+                const randomMood = moods[Math.floor(Math.random() * moods.length)];
+                
+                displayResult('photo', randomMood);
+            }, 2500);
+        }
+
+        function analyzeText() {
+            const text = document.getElementById('textInput').value.trim();
+            
+            if (!text) {
+                alert('Please enter some text to analyze!');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loadingText').classList.add('active');
+
+            // Simulate AI processing with basic sentiment analysis
+            setTimeout(() => {
+                let mood = 'neutral';
+                const lowerText = text.toLowerCase();
+                
+                // Simple keyword-based mood detection
+                if (lowerText.match(/happy|joy|great|wonderful|amazing|excited|love|fantastic|excellent/)) {
+                    mood = Math.random() > 0.5 ? 'happy' : 'excited';
+                } else if (lowerText.match(/sad|depressed|down|unhappy|miserable|lonely|crying/)) {
+                    mood = 'sad';
+                } else if (lowerText.match(/angry|mad|furious|annoyed|frustrated|hate/)) {
+                    mood = 'angry';
+                } else if (lowerText.match(/calm|relaxed|peaceful|serene|chill|tranquil/)) {
+                    mood = 'relaxed';
+                }
+                
+                displayResult('text', mood);
+            }, 2000);
+        }
+
+        function selectManualMood() {
+            const mood = document.getElementById('moodDropdown').value;
+            
+            if (mood) {
+                displayResult('manual', mood);
+            }
+        }
+
+        function displayResult(type, mood) {
+            // Hide loading
+            document.getElementById('loading' + type.charAt(0).toUpperCase() + type.slice(1)).classList.remove('active');
+
+            // Update result card
+            const resultCard = document.getElementById('result' + type.charAt(0).toUpperCase() + type.slice(1));
+            const moodIcon = document.getElementById('moodIcon' + type.charAt(0).toUpperCase() + type.slice(1));
+            const detectedMood = document.getElementById('detectedMood' + type.charAt(0).toUpperCase() + type.slice(1));
+
+            // Update icon
+            moodIcon.innerHTML = `<i class="fas ${moodIcons[mood]}"></i>`;
+            
+            // Update mood text
+            detectedMood.textContent = mood.charAt(0).toUpperCase() + mood.slice(1);
+
+            // Show result card
+            resultCard.classList.add('active');
+
+            // Show playlist after a short delay
+            setTimeout(() => {
+                showPlaylist(mood);
+            }, 1000);
+        }
+
+        function showPlaylist(mood) {
+            const playlistSection = document.getElementById('playlistSection');
+            const playlistGrid = document.getElementById('playlistGrid');
+
+            // Clear existing songs
+            playlistGrid.innerHTML = '';
+
+            // Get songs for the mood
+            const songs = playlists[mood] || playlists.neutral;
+
+            // Create song cards
+            songs.forEach((song, index) => {
+                const songCard = document.createElement('div');
+                songCard.className = 'song-card';
+                songCard.style.animationDelay = `${index * 0.1}s`;
+                
+                songCard.innerHTML = `
+                    <div class="song-thumbnail">
+                        <i class="fas ${song.icon}"></i>
+                    </div>
+                    <h3>${song.title}</h3>
+                    <p class="artist">${song.artist}</p>
+                    <button class="play-btn" onclick="playSong('${song.title}', '${song.artist}')">
+                        <i class="fas fa-play"></i>
+                        <span>Play</span>
+                    </button>
+                `;
+                
+                playlistGrid.appendChild(songCard);
+            });
+
+            // Show playlist section
+            playlistSection.classList.add('active');
+
+            // Smooth scroll to playlist
+            setTimeout(() => {
+                playlistSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+        }
+
+        function playSong(title, artist) {
+            alert(`Now playing: ${title} by ${artist}\n\n(In a full implementation, this would connect to a music streaming service)`);
+        }
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

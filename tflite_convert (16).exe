@@ -1,0 +1,110 @@
+import json
+import random
+from datetime import datetime
+from pathlib import Path
+
+# Define base data directory
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+PLAYLIST_FILE = DATA_DIR / "playlists.json"
+USER_FILE = DATA_DIR / "users.json"
+HISTORY_FILE = DATA_DIR / "history.json"
+
+
+# Load playlists data
+def load_playlists():
+    try:
+        with open(PLAYLIST_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
+
+
+# Load all users
+def load_users():
+    try:
+        with open(USER_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+
+# Save a new history entry for dashboard
+def save_history(user_name, mood, source, songs):
+    history_entry = {
+        "user": user_name,
+        "mood": mood,
+        "source": source,
+        "songs": [song["title"] for song in songs],
+        "timestamp": datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    }
+
+    history_data = []
+    if HISTORY_FILE.exists():
+        with open(HISTORY_FILE, "r", encoding="utf-8") as f:
+            try:
+                history_data = json.load(f)
+            except json.JSONDecodeError:
+                history_data = []
+
+    history_data.append(history_entry)
+
+    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
+        json.dump(history_data, f, indent=4)
+
+
+# Main recommendation logic
+def get_recommendations(user_name: str, mood: str):
+    playlists = load_playlists()
+    users = load_users()
+
+    # Default fallback in case no data
+    if not playlists:
+        return []
+
+    # Find user details
+    user = next((u for u in users if u["name"].lower() == user_name.lower()), None)
+    if not user:
+        # Default user if not found
+        user = {"age": 20, "music_taste": "pop"}
+
+    user_age = user.get("age", 20)
+    taste = user.get("music_taste", "pop").lower()
+
+    # Check if mood exists in playlist data
+    mood_data = playlists.get(mood.lower(), {})
+
+    # Get songs for user's preferred genre first
+    songs = mood_data.get(taste, [])
+
+    # Fallback if taste not available → take any songs from that mood
+    if not songs and mood_data:
+        all_songs = []
+        for genre_list in mood_data.values():
+            all_songs.extend(genre_list)
+        songs = all_songs
+
+    # Further personalization based on age group
+    if user_age < 20:
+        random.shuffle(songs)
+        songs = songs[:5]
+    elif 20 <= user_age <= 35:
+        songs = songs[:7]
+    else:
+        songs = songs[:4]
+
+    # If no songs found, return a generic happy fallback
+    if not songs:
+        songs = [
+            {"title": "Default Vibe Mix", "url": "https://youtu.be/dQw4w9WgXcQ"}
+        ]
+
+    # Save to history
+    save_history(user_name, mood, source="recommendation", songs=songs)
+
+    return songs
+
+
+# Example test (can remove later)
+if __name__ == "__main__":
+    result = get_recommendations("Arjun", "happy")
+    print(json.dumps(result, indent=2))

@@ -1,0 +1,73 @@
+{
+    "happy": {
+        "pop": [
+            {"title": "Happy - Pharrell Williams", "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"},
+            {"title": "Can't Stop the Feeling! - Justin Timberlake", "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw"}
+        ],
+        "rock": [
+            {"title": "Walking on Sunshine - Katrina & The Waves", "url": "https://www.youtube.com/watch?v=iPUmE-tne5U"}
+        ],
+        "tamil": [
+            {"title": "Aalaporaan Thamizhan - A.R. Rahman", "url": "https://www.youtube.com/watch?v=Q9y3a7FfH5g"}
+        ]
+    },
+    "sad": {
+        "melody": [
+            {"title": "Someone Like You - Adele", "url": "https://www.youtube.com/watch?v=hLQl3WQQoQ0"},
+            {"title": "Stay With Me - Sam Smith", "url": "https://www.youtube.com/watch?v=pB-5XG-DbAA"}
+        ],
+        "tamil": [
+            {"title": "Vinnaithaandi Varuvaayaa - Ennavale Adi Ennavale", "url": "https://www.youtube.com/watch?v=example"}
+        ],
+        "classical": [
+            {"title": "Adagio for Strings - Barber", "url": "https://www.youtube.com/watch?v=izQsgE0L450"}
+        ]
+    },
+    "calm": {
+        "ambient": [
+            {"title": "Weightless - Marconi Union", "url": "https://www.youtube.com/watch?v=UfcAVejslrU"},
+            {"title": "Ambient Piano - Relaxing", "url": "https://www.youtube.com/watch?v=example"}
+        ],
+        "classical": [
+            {"title": "Clair de Lune - Debussy", "url": "https://www.youtube.com/watch?v=CvFH_6DNRCY"}
+        ]
+    },
+    "energetic": {
+        "pop": [
+            {"title": "Can't Hold Us - Macklemore & Ryan Lewis", "url": "https://www.youtube.com/watch?v=2zNSgSzhBfM"}
+        ],
+        "rock": [
+            {"title": "Eye of the Tiger - Survivor", "url": "https://www.youtube.com/watch?v=btPJPFnesV4"}
+        ],
+        "hip_hop": [
+            {"title": "Lose Yourself - Eminem", "url": "https://www.youtube.com/watch?v=_Yhyp-_hX2s"}
+        ]
+    },
+    "romantic": {
+        "melody": [
+            {"title": "All of Me - John Legend", "url": "https://www.youtube.com/watch?v=450p7goxZqg"}
+        ],
+        "tamil": [
+            {"title": "Ennai Vittu - Tamil Romantic", "url": "https://www.youtube.com/watch?v=example"}
+        ]
+    },
+    "nostalgic": {
+        "old_songs": [
+            {"title": "Yesterday - The Beatles", "url": "https://www.youtube.com/watch?v=NrgmdOz227I"},
+            {"title": "Hotel California - Eagles", "url": "https://www.youtube.com/watch?v=EqPtz5qN7HM"}
+        ]
+    },
+    "angry": {
+        "rock": [
+            {"title": "Killing in the Name - Rage Against the Machine", "url": "https://www.youtube.com/watch?v=bWXazVhlyxQ"}
+        ],
+        "metal": [
+            {"title": "Duality - Slipknot", "url": "https://www.youtube.com/watch?v=6fVE8kSM43I"}
+        ]
+    },
+    "neutral": {
+        "pop": [
+            {"title": "Default Vibe Mix", "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"}
+        ]
+    }
+}

@@ -1,0 +1,450 @@
+"""
+Emotion detection using DeepFace for images and HuggingFace Transformers for text
+Handles facial emotion recognition and text sentiment analysis
+"""
+import os
+import warnings
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'  # Suppress TensorFlow warnings
+warnings.filterwarnings('ignore')
+
+try:
+    from deepface import DeepFace
+    DEEPFACE_AVAILABLE = True
+except ImportError:
+    DEEPFACE_AVAILABLE = False
+    print("⚠️  Warning: DeepFace not available. Install with: pip install deepface")
+
+try:
+    from transformers import pipeline
+    TRANSFORMERS_AVAILABLE = True
+except ImportError:
+    TRANSFORMERS_AVAILABLE = False
+    print("⚠️  Warning: Transformers not available. Install with: pip install transformers torch")
+
+from typing import Dict, Optional
+import cv2
+import numpy as np
+import re
+
+# Initialize sentiment analysis pipeline (lazy loading)
+_sentiment_pipeline = None
+_emotion_pipeline = None
+
+def get_sentiment_pipeline():
+    """Lazy load sentiment analysis pipeline"""
+    global _sentiment_pipeline
+    if _sentiment_pipeline is None and TRANSFORMERS_AVAILABLE:
+        try:
+            print("📦 Loading sentiment analysis model...")
+            _sentiment_pipeline = pipeline(
+                "sentiment-analysis",
+                model="distilbert-base-uncased-finetuned-sst-2-english",
+                device=-1  # CPU
+            )
+            print("✅ Sentiment model loaded successfully")
+        except Exception as e:
+            print(f"❌ Error loading sentiment pipeline: {e}")
+    return _sentiment_pipeline
+
+def get_emotion_pipeline():
+    """Lazy load emotion classification pipeline (alternative to DeepFace)"""
+    global _emotion_pipeline
+    if _emotion_pipeline is None and TRANSFORMERS_AVAILABLE:
+        try:
+            print("📦 Loading emotion classification model...")
+            _emotion_pipeline = pipeline(
+                "text-classification",
+                model="j-hartmann/emotion-english-distilroberta-base",
+                device=-1,
+                top_k=None
+            )
+            print("✅ Emotion model loaded successfully")
+        except Exception as e:
+            print(f"⚠️  Could not load emotion model: {e}")
+    return _emotion_pipeline
+
+def detect_emotion_from_image(image_path: str) -> Dict:
+    """
+    Detect emotion from image using DeepFace
+    
+    Args:
+        image_path: Path to the image file
+        
+    Returns:
+        Dictionary with emotion analysis results
+    """
+    if not DEEPFACE_AVAILABLE:
+        print("⚠️  DeepFace not available, using fallback detection")
+        return _fallback_emotion_detection(image_path)
+    
+    try:
+        print(f"🔍 Analyzing image: {image_path}")
+        
+        # Analyze face for emotions
+        result = DeepFace.analyze(
+            img_path=image_path,
+            actions=['emotion'],
+            enforce_detection=False,
+            silent=True,
+            detector_backend='opencv'  # Faster detector
+        )
+        
+        # Handle both single face and multiple faces
+        if isinstance(result, list):
+            if len(result) == 0:
+                print("⚠️  No face detected, using fallback")
+                return _fallback_emotion_detection(image_path)
+            result = result[0]
+        
+        emotions = result['emotion']
+        dominant_emotion = result['dominant_emotion']
+        
+        # Normalize emotion names
+        dominant_emotion = normalize_emotion_name(dominant_emotion)
+        
+        # Get confidence score for dominant emotion
+        confidence = emotions.get(result['dominant_emotion'], 50) / 100.0
+        
+        # Normalize all emotions
+        normalized_emotions = {
+            normalize_emotion_name(k): v 
+            for k, v in emotions.items()
+        }
+        
+        print(f"✅ Detected emotion: {dominant_emotion} (confidence: {confidence:.2f})")
+        
+        return {
+            "dominant_emotion": dominant_emotion,
+            "confidence": confidence,
+            "all_emotions": normalized_emotions,
+            "method": "deepface",
+            "face_detected": True
+        }
+        
+    except Exception as e:
+        print(f"❌ Error in DeepFace analysis: {e}")
+        # Fallback to basic detection
+        return _fallback_emotion_detection(image_path)
+
+def normalize_emotion_name(emotion: str) -> str:
+    """Normalize emotion names to standard format"""
+    emotion_map = {
+        'angry': 'angry',
+        'disgust': 'disgust',
+        'fear': 'fear',
+        'happy': 'happy',
+        'sad': 'sad',
+        'surprise': 'surprise',
+        'neutral': 'neutral'
+    }
+    return emotion_map.get(emotion.lower(), emotion.lower())
+
+def _fallback_emotion_detection(image_path: str) -> Dict:
+    """
+    Fallback emotion detection using basic face detection
+    Used when DeepFace is not available or fails
+    """
+    try:
+        print("🔄 Using fallback face detection...")
+        
+        # Try to detect if there's a face in the image
+        img = cv2.imread(image_path)
+        if img is None:
+            raise ValueError("Could not read image")
+        
+        # Use OpenCV's Haar Cascade for basic face detection
+        face_cascade_path = cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'
+        face_cascade = cv2.CascadeClassifier(face_cascade_path)
+        
+        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        faces = face_cascade.detectMultiScale(
+            gray,
+            scaleFactor=1.1,
+            minNeighbors=5,
+            minSize=(30, 30)
+        )
+        
+        # Analyze image brightness and colors for basic emotion guess
+        avg_brightness = np.mean(gray)
+        
+        # If face detected, make educated guess based on image properties
+        if len(faces) > 0:
+            print(f"✅ Face detected (fallback mode)")
+            
+            # Simple heuristic based on brightness
+            if avg_brightness > 150:
+                emotion = "happy"
+                confidence = 0.6
+            elif avg_brightness < 80:
+                emotion = "sad"
+                confidence = 0.55
+            else:
+                emotion = "neutral"
+                confidence = 0.5
+        else:
+            print("⚠️  No face detected in image")
+            emotion = "neutral"
+            confidence = 0.4
+        
+        return {
+            "dominant_emotion": emotion,
+            "confidence": confidence,
+            "all_emotions": {emotion: confidence * 100},
+            "method": "fallback",
+            "face_detected": len(faces) > 0,
+            "note": "Using basic detection. Install DeepFace for accurate emotion recognition."
+        }
+        
+    except Exception as e:
+        print(f"❌ Fallback detection error: {e}")
+        # Ultimate fallback
+        return {
+            "dominant_emotion": "neutral",
+            "confidence": 0.5,
+            "all_emotions": {"neutral": 50.0},
+            "method": "default",
+            "face_detected": False,
+            "error": str(e)
+        }
+
+def analyze_text_sentiment(text: str) -> Dict:
+    """
+    Analyze sentiment from text using HuggingFace Transformers
+    
+    Args:
+        text: User's text description
+        
+    Returns:
+        Dictionary with sentiment analysis results
+    """
+    if not TRANSFORMERS_AVAILABLE:
+        print("⚠️  Transformers not available, using keyword matching")
+        return _fallback_sentiment_analysis(text)
+    
+    try:
+        print(f"🔍 Analyzing text sentiment: '{text[:50]}...'")
+        
+        # Try to use emotion classification model first (more detailed)
+        emotion_pipeline = get_emotion_pipeline()
+        if emotion_pipeline:
+            return _analyze_with_emotion_model(text, emotion_pipeline)
+        
+        # Fallback to sentiment analysis
+        pipeline_obj = get_sentiment_pipeline()
+        if pipeline_obj is None:
+            return _fallback_sentiment_analysis(text)
+        
+        # Truncate text if too long (model limit is 512 tokens)
+        max_length = 500
+        if len(text) > max_length:
+            text = text[:max_length]
+        
+        # Analyze sentiment
+        result = pipeline_obj(text)[0]
+        
+        label = result['label'].lower()  # 'positive' or 'negative'
+        score = result['score']
+        
+        print(f"✅ Sentiment: {label} (confidence: {score:.2f})")
+        
+        return {
+            "label": label,
+            "score": score,
+            "text": text[:100] + "..." if len(text) > 100 else text,
+            "method": "transformers",
+            "model": "distilbert"
+        }
+        
+    except Exception as e:
+        print(f"❌ Error in sentiment analysis: {e}")
+        return _fallback_sentiment_analysis(text)
+
+def _analyze_with_emotion_model(text: str, emotion_pipeline) -> Dict:
+    """Analyze text using emotion classification model"""
+    try:
+        max_length = 500
+        if len(text) > max_length:
+            text = text[:max_length]
+        
+        results = emotion_pipeline(text)[0]
+        
+        # Get top emotion
+        top_emotion = max(results, key=lambda x: x['score'])
+        emotion = top_emotion['label'].lower()
+        score = top_emotion['score']
+        
+        # Map emotion to sentiment
+        positive_emotions = ['joy', 'love', 'surprise']
+        negative_emotions = ['sadness', 'anger', 'fear', 'disgust']
+        
+        if emotion in positive_emotions:
+            sentiment_label = 'positive'
+        elif emotion in negative_emotions:
+            sentiment_label = 'negative'
+        else:
+            sentiment_label = 'neutral'
+        
+        print(f"✅ Emotion detected: {emotion} → {sentiment_label} (confidence: {score:.2f})")
+        
+        return {
+            "label": sentiment_label,
+            "score": score,
+            "emotion": emotion,
+            "all_emotions": {r['label']: r['score'] for r in results},
+            "text": text[:100] + "..." if len(text) > 100 else text,
+            "method": "emotion_classification",
+            "model": "distilroberta"
+        }
+        
+    except Exception as e:
+        print(f"⚠️  Emotion model failed: {e}")
+        return _fallback_sentiment_analysis(text)
+
+def _fallback_sentiment_analysis(text: str) -> Dict:
+    """
+    Fallback sentiment analysis using keyword matching
+    Used when Transformers is not available
+    """
+    print("🔄 Using keyword-based sentiment analysis...")
+    
+    text_lower = text.lower()
+    
+    # Comprehensive keyword lists
+    positive_words = [
+        'happy', 'joy', 'excited', 'great', 'awesome', 'wonderful',
+        'good', 'love', 'excellent', 'amazing', 'fantastic', 'beautiful',
+        'cheerful', 'delighted', 'pleased', 'satisfied', 'content',
+        'glad', 'joyful', 'thrilled', 'elated', 'ecstatic', 'blissful',
+        'enjoy', 'energetic', 'positive', 'optimistic', 'hopeful'
+    ]
+    
+    negative_words = [
+        'sad', 'angry', 'upset', 'bad', 'terrible', 'awful',
+        'horrible', 'depressed', 'miserable', 'unhappy', 'disappointed',
+        'frustrated', 'annoyed', 'stressed', 'worried', 'anxious',
+        'lonely', 'hurt', 'pain', 'crying', 'tears', 'fear',
+        'hate', 'disgusted', 'angry', 'mad', 'furious', 'irritated'
+    ]
+    
+    # Intensifiers
+    intensifiers = ['very', 'extremely', 'really', 'so', 'super', 'absolutely']
+    
+    # Count matches
+    positive_count = sum(1 for word in positive_words if word in text_lower)
+    negative_count = sum(1 for word in negative_words if word in text_lower)
+    
+    # Check for intensifiers
+    has_intensifier = any(word in text_lower for word in intensifiers)
+    intensity_boost = 0.1 if has_intensifier else 0
+    
+    # Determine sentiment
+    if positive_count > negative_count:
+        label = "positive"
+        base_score = 0.55 + min(positive_count * 0.1, 0.35)
+        score = min(base_score + intensity_boost, 0.95)
+    elif negative_count > positive_count:
+        label = "negative"
+        base_score = 0.55 + min(negative_count * 0.1, 0.35)
+        score = min(base_score + intensity_boost, 0.95)
+    else:
+        # Neutral or unclear - default to slightly positive
+        label = "positive"
+        score = 0.5
+    
+    print(f"✅ Keyword analysis: {label} (confidence: {score:.2f})")
+    
+    return {
+        "label": label,
+        "score": score,
+        "text": text[:100] + "..." if len(text) > 100 else text,
+        "method": "keyword_matching",
+        "positive_matches": positive_count,
+        "negative_matches": negative_count,
+        "note": "Using basic keyword matching. Install transformers for accurate sentiment analysis."
+    }
+
+def get_emotion_intensity(emotion: str, confidence: float) -> str:
+    """
+    Determine emotion intensity based on confidence score
+    
+    Args:
+        emotion: Detected emotion
+        confidence: Confidence score (0-1)
+        
+    Returns:
+        Intensity level: 'low', 'medium', 'high'
+    """
+    if confidence >= 0.7:
+        return "high"
+    elif confidence >= 0.4:
+        return "medium"
+    else:
+        return "low"
+
+def validate_image(image_path: str) -> bool:
+    """
+    Validate if image file is readable and valid
+    
+    Args:
+        image_path: Path to image file
+        
+    Returns:
+        True if valid, False otherwise
+    """
+    try:
+        img = cv2.imread(image_path)
+        return img is not None
+    except:
+        return False
+
+def preprocess_text(text: str) -> str:
+    """
+    Preprocess text for sentiment analysis
+    
+    Args:
+        text: Raw text input
+        
+    Returns:
+        Cleaned text
+    """
+    # Remove extra whitespace
+    text = re.sub(r'\s+', ' ', text).strip()
+    
+    # Remove special characters but keep punctuation that affects sentiment
+    text = re.sub(r'[^\w\s\.\!\?]', '', text)
+    
+    return text
+
+# Test functions
+if __name__ == "__main__":
+    print("\n" + "="*60)
+    print("🎵 MoodBeats Emotion Detection Test Suite")
+    print("="*60 + "\n")
+    
+    # Test sentiment analysis
+    test_texts = [
+        "I'm feeling so happy and excited today! This is amazing!",
+        "I feel really sad and lonely right now",
+        "Just a normal day, nothing special happening",
+        "I'm super energetic and ready to party!",
+        "Feeling very calm and peaceful",
+        "I'm so angry and frustrated with everything"
+    ]
+    
+    print("📝 Testing Text Sentiment Analysis:")
+    print("-" * 60)
+    for i, text in enumerate(test_texts, 1):
+        result = analyze_text_sentiment(text)
+        print(f"\n{i}. Text: {text}")
+        print(f"   → Sentiment: {result['label'].upper()}")
+        print(f"   → Confidence: {result['score']:.2%}")
+        print(f"   → Method: {result['method']}")
+    
+    print("\n" + "="*60)
+    print("📸 Image Emotion Detection:")
+    print("-" * 60)
+    print("To test image emotion detection, use:")
+    print("  result = detect_emotion_from_image('path/to/image.jpg')")
+    print("\nMake sure DeepFace is installed:")
+    print("  pip install deepface tensorflow")
+    print("="*60 + "\n")
